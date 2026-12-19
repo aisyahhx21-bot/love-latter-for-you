@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip yang Tidak Pernah Benar-Benar Selesai</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Tulisan Kecil Latar (Marginalia) -->
+    <div class="bg-marginalia" aria-hidden="true">
+        <span class="m-note m1">fig. 01 — hal-hal kecil yang masih membekas</span>
+        <span class="m-note m2">catatan kaki: we were happy in our own little way.</span>
+        <span class="m-note m3">arsip / draf / tersimpan dengan rapi</span>
+        <span class="m-note m4">“waktu itu kita cuma dua orang yang kebanyakan berharap.”</span>
+        <span class="m-note m5">rev. 04 — some memories still smell like rain</span>
+        <span class="m-note m6">index: 23-26 — a story I won't regret </span>
+    </div>
+
+    <!-- Wadah Bunga Monokrom -->
+    <div class="flower-burst-layer" id="flower-burst-layer" aria-hidden="true"></div>
+
+    <!-- Audio Latar -->
+    <audio id="bg-music" loop preload="metadata">
+        <source src="assets/lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Bar Kontrol Atas -->
+    <header class="topbar" id="topbar">
+        <div class="music-pill">
+            <span class="disc" id="disc"></span>
+            <div class="track-meta">
+                <strong id="track-title">Side A — Lagu Kenangan</strong>
+                <small id="track-status">standby</small>
+            </div>
+            <button type="button" id="music-toggle" class="pill-btn">Putar</button>
+        </div>
+
+        <div class="actions-pill">
+            <button type="button" id="edit-toggle" class="ghost-btn">Edit</button>
+            <button type="button" id="reset-data" class="ghost-btn" title="Kembalikan ke bawaan">Reset</button>
+        </div>
+    </header>
+
+    <main class="stage">
+
+        <!-- Scene 0: Halaman Kunci PIN (Sebelum Surat) -->
+        <section class="scene active" data-scene="lock">
+            <div class="paper editorial-paper lock-paper">
+                <div class="editorial-topbar">
+                    <span>BUBUB</span>
+                    <span>CACA</span>
+                    <span>AIS</span>
+                    <span>CAI</span>
+                </div>
+
+                <div class="paper-meta-row editorial-meta">
+                    <span>ARSIP TERKUNCI</span>
+                    <span>PIN AKSES</span>
+                </div>
+
+                <div class="editorial-heading-wrap">
+                    <span class="editorial-script">private archive</span>
+                    <h1 class="editorial-title">Masukkan PIN</h1>
+                </div>
+
+                <p class="subtitle editorial-sub">
+                    Masukkan 4 digit kode untuk membuka surat
+                </p>
+
+                <div class="lock-form">
+                    <input
+                        type="password"
+                        id="pin-input"
+                        class="pin-input"
+                        inputmode="numeric"
+                        maxlength="4"
+                        placeholder="••••"
+                        autocomplete="off"
+                    >
+                    <div id="pin-error" class="pin-error" aria-live="polite"></div>
+                    <button type="button" id="pin-submit" class="btn-primary editorial-btn">Buka Surat</button>
+                </div>
+
+                <div class="editorial-flowers" aria-hidden="true">✿ &nbsp; ❀ &nbsp; ✿</div>
+            </div>
+        </section>
+
+        <!-- Scene 1: Cover / Awal Surat (Tema Editorial Majalah Putih-Monokrom) -->
+        <section class="scene" data-scene="cover">
+            <div class="paper editorial-paper cover-paper">
+                <div class="editorial-topbar">
+                    <span>BUBUB</span>
+                    <span>CACA</span>
+                    <span>AIS</span>
+                    <span>CAI</span>
+                </div>
+
+                <div class="paper-meta-row editorial-meta">
+                    <span>NO. ARSIP: 001/EX</span>
+                    <span>EDISI: MONOKROM</span>
+                </div>
+
+                <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="Buka amplop surat">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-card">
+                        <span>SA TAU KO MALAS MEMBACA, TAPI TOLONG DIBACA.</span>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">✿</div>
+                </div>
+
+                <div class="editorial-heading-wrap">
+                    <span class="editorial-script">a quiet chapter</span>
+                    <h1 id="cover-title" class="editable editorial-title" data-key="coverTitle">Untukmu yang Pernah Ada</h1>
+                </div>
+
+                <p id="cover-subtitle" class="subtitle editable editorial-sub" data-key="coverSubtitle">
+                    Bukan untuk apa-apa
+                </p>
+
+                <button type="button" id="open-letter" class="btn-primary editorial-btn">
+                    Ada beberapa hal yang masih tertahan di tenggorokan
+                </button>
+
+                <div class="tiny-footer-note">
+                    *peringatan: tidak ada kebencian
+                </div>
+
+                <div class="editorial-flowers" aria-hidden="true">✿ &nbsp; ❀ &nbsp; ✿</div>
+            </div>
+        </section>
+
+        <!-- Scene 2: Surat Multi-Halaman (Tema Editorial Majalah Putih-Monokrom) -->
+        <section class="scene" data-scene="letter">
+            <div class="paper editorial-paper letter-paper">
+                <div class="editorial-topbar">
+                    <span>BUBUB</span>
+                    <span>CACA</span>
+                    <span>AIS</span>
+                    <span>CAI</span>
+                </div>
+
+                <div class="paper-meta-row editorial-meta">
+                    <span id="step-label">BAGIAN 1 DARI 3</span>
+                    <div class="dots" id="step-dots"></div>
+                </div>
+
+                <span class="side-stamp">DIKELUARKAN<br>DARI ISI KEPALA</span>
+
+                <div class="editorial-letter-frame">
+                    <h2 id="letter-heading" class="editable editorial-chapter-title" data-key="letterHeading"></h2>
+                    <div id="letter-body" class="letter-body editable editorial-body" data-key="letterBody"></div>
+                </div>
+
+                <div class="micro-whisper">
+                    “dibaca sambil dengerin lagu 'bahasa kalbu'.”
+                </div>
+
+                <div class="scene-actions">
+                    <button type="button" id="prev-letter" class="btn-secondary">Kembali</button>
+                    <button type="button" id="next-letter" class="btn-primary editorial-btn">Selanjutnya</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 3: Memory Timeline (Tetap) -->
+        <section class="scene" data-scene="timeline">
+            <div class="paper timeline-paper">
+                <div class="paper-meta-row">
+                    <span>DOK. 02 — KRONOLOGI</span>
+                    <span>STATUS: PLOT TWIST</span>
+                </div>
+
+                <div class="timeline-head">
+                    <h2>Memory Timeline</h2>
+                    <p class="timeline-sub">Dari “kak tasya tag igku juga” ko belum follow sa ica “oh, ternyata dia rumahku”.</p>
+                </div>
+
+                <div class="timeline-list" id="timeline-list"></div>
+
+                <div class="micro-whisper centered">
+                    *beberapa hal menjadi buram.
+                </div>
+
+                <div class="scene-actions">
+                    <button type="button" id="timeline-back" class="btn-secondary">Balik ke Surat</button>
+                    <button type="button" id="timeline-next" class="btn-primary">Lihat Arsip Digital</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 4: Arsip Digital / Scrapbook (Tetap) -->
+        <section class="scene" data-scene="scrapbook">
+            <div class="dark-scrapbook">
+                <div class="sb-tabs">
+                    <span class="sb-tab muted">Draf Lama.</span>
+                    <span class="sb-tab active">Kita yang Dulu. <i class="notif-badge">14</i></span>
+                </div>
+
+                <div class="sb-search">
+                    <span class="sb-search-icon">⌕</span>
+                    <span id="sb-search-text" class="editable">masih suka nyari namamu di kepala</span>
+                </div>
+
+                <h2 id="sb-title" class="sb-title editable">beberapa hal yang belum sempat selesai.</h2>
+
+                <p id="sb-intro" class="sb-text editable">
+                    Jujur, jalan kita nggak pernah benar-benar mulus. Banyak salah paham, banyak diam yang terlalu panjang, dan banyak “nanti kita obrolin lagi” yang ternyata nggak pernah kejadian. Kamu pernah jadi rumah paling tenang, bahkan ketika hidup lagi berisik-berisiknya. Sekarang kita sudah di jalan masing-masing—tapi anehnya, nggak ada satu pun dari masa itu yang terasa sia-sia.
+                </p>
+
+                <div class="sb-main-photo">
+                    <img id="sb-img-1" src="assets/foto1.jpg" alt="Arsip utama" onerror="this.style.display='none'">
+                    <div class="sb-img-note">fig. 01 — potongan hari yang nggak mau aku lupa.</div>
+                </div>
+
+                <div class="sb-music-bar">
+                    <div class="sb-search compact">
+                        <span>⌕ Lagu, Lirik, dan Sisa Kenangan</span>
+                    </div>
+                    <span class="sb-cancel">Cancel</span>
+                    <div class="sb-seg">
+                        <span class="active">Apple Music</span>
+                        <span>Memory</span>
+                    </div>
+                </div>
+
+                <div class="sb-mid-grid">
+                    <div class="sb-left-col">
+                        <div class="sb-menu-card">
+                            <div class="sb-menu-row"><span>Album Kenangan</span><span>▢</span></div>
+                            <div class="sb-menu-row"><span>Folder Gamon</span><span>⌑</span></div>
+                        </div>
+
+                        <p id="sb-side-text" class="sb-text left editable">
+                            Pernah jadi kamu tuh rasanya sederhana tapi cukup. Kamu bikin aku sadar kalau dicintai dengan tenang itu beneran ada. Makasih ya, buat semua usaha kecil dan cara kamu hadir waktu itu. Lucu ya, dulu aku kira kita bakal selamanya, ternyata cuma mampir—tapi mampirnya paling dalam.
+                        </p>
+                    </div>
+
+                    <div class="sb-right-col">
+                        <div class="sb-action-icons">
+                            <button type="button" class="sb-icon-tile" title="Panggilan yang tak lagi tersambung"><span>☏</span><small>call</small></button>
+                            <button type="button" class="sb-icon-tile" title="Notifikasi sudah dibisukan"><span>🔕</span><small>mute</small></button>
+                            <button type="button" class="sb-icon-tile" title="Masih dicari"><span>⌕</span><small>search</small></button>
+                            <button type="button" class="sb-icon-tile" title="Lainnya"><span>•••</span><small>more</small></button>
+                        </div>
+
+                        <div class="sb-track-card">
+                            <div class="sb-track-art">NWY</div>
+                            <div class="sb-track-info">
+                                <strong>Nothing Without You</strong>
+                                <small>The Weeknd</small>
+                                <div class="sb-progress"><span style="width: 62%;"></span></div>
+                                <div class="sb-times"><span>2:00</span><span>-1:19</span></div>
+                            </div>
+                        </div>
+
+                        <div class="sb-track-card">
+                            <div class="sb-track-art">ILY</div>
+                            <div class="sb-track-info">
+                                <strong>i love you</strong>
+                                <small>Billie Eilish</small>
+                                <div class="sb-progress"><span style="width: 58%;"></span></div>
+                                <div class="sb-times"><span>2:45</span><span>-2:07</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sb-bottom-photos">
+                    <div class="sb-mini-photo">
+                        <img src="assets/foto2.jpg" alt="Kenangan 2" onerror="this.style.display='none'">
+                    </div>
+                    <div class="sb-mini-photo">
+                        <img src="assets/foto1.jpg" alt="Kenangan 1" onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <p id="sb-outro" class="sb-text editable">
+                    Ketemu kamu itu kayak kebetulan paling baik yang pernah mampir. Makasih sudah pernah ngajarin gimana rasanya peduli tanpa setengah-setengah. Sekarang mungkin kita sudah nggak lagi saling memiliki, nggak lagi jalan bareng, tapi aku tetap doain kamu tumbuh di tempat yang paling baik. Kalau pun nanti kita cuma jadi nama di ingatan masing-masing, semoga nggak pernah jadi asing.
+                </p>
+
+                <div class="scene-actions sb-actions">
+                    <button type="button" id="sb-back" class="btn-secondary-dark">Kembali ke Timeline</button>
+                    <button type="button" id="sb-next" class="btn-primary-light">Kliping Foto Polaroid</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 5: Galeri Foto Klasik (Tetap) -->
+        <section class="scene" data-scene="gallery">
+            <div class="paper gallery-paper">
+                <div class="paper-meta-row">
+                    <span>LAMPIRAN FOTO</span>
+                    <span class="photo-counter" id="photo-counter">1 / 2</span>
+                </div>
+
+                <div class="carousel">
+                    <button type="button" id="prev-photo" class="arrow-btn" aria-label="Foto sebelumnya">&#8592;</button>
+                    <figure class="polaroid">
+                        <span class="tape"></span>
+                        <div class="img-frame">
+                            <img id="photo-img" src="assets/foto1.jpg" alt="Foto kenangan">
+                            <div class="img-fallback" id="img-fallback">
+                                Foto belum ditemukan.<br>
+                                <small id="img-path-hint"></small>
+                            </div>
+                        </div>
+                        <figcaption>
+                            <p id="photo-caption" class="editable"></p>
+                            <span class="micro-tag" id="photo-micro-tag">bukti visual</span>
+                        </figcaption>
+                    </figure>
+                    <button type="button" id="next-photo" class="arrow-btn" aria-label="Foto berikutnya">&#8594;</button>
+                </div>
+
+                <div class="scene-actions">
+                    <button type="button" id="back-scrapbook" class="btn-secondary">Kembali ke Arsip</button>
+                    <button type="button" id="to-closing" class="btn-primary">Halaman Penutup</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 6: Penutup (Tetap) -->
+        <section class="scene" data-scene="closing">
+            <div class="paper closing-paper">
+                <div class="paper-meta-row">
+                    <span>ARSIP SELESAI</span>
+                    <span>FINAL</span>
+                </div>
+
+                <span class="stamp">TERARSIP</span>
+                <h2 id="closing-title" class="editable">Sampai di sini, ya.</h2>
+                <p id="closing-body" class="closing-body editable">
+                    Terima kasih pernah jadi bagian dari hari-hari yang nggak akan terulang. Semoga kamu selalu baik-baik saja, ke mana pun langkahmu pergi.
+                </p>
+
+                <div class="closing-actions">
+                    <button type="button" id="mark-read" class="btn-secondary">Tandai Sudah Dibaca</button>
+                    <button type="button" id="restart" class="btn-primary">Baca dari Awal</button>
+                </div>
+                <p class="read-note" id="read-note"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

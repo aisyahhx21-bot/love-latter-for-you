@@ -1,11 +1,11 @@
-const STORAGE_KEY = "love_letter_mono_v5";
-const LEGACY_KEYS = ["love_letter_v2_edits", "love_letter_v3_edits", "love_letter_mono_v4"];
+const STORAGE_KEY = "love_letter";
+const LEGACY_KEYS = ["love_letter_", "love_letter", "love_letter"];
 
 // ==================================================
 // AREA EDIT UTAMA
 // ==================================================
 const defaultData = {
-    trackTitle: "Side A — Lagu Kenangan",
+    trackTitle: "bahasa kalbu",
     coverTitle: "Untuk yang selalu mengagumkan dari semua bentuk",
     coverSubtitle: "Bukan untuk apa-apa, I know, its over between us.",
     closingTitle: "u stay in 2026, and I'll see you never in 2027",
@@ -56,12 +56,12 @@ const defaultData = {
     ],
     photos: [
         {
-            src: "assets/foto1.jpg",
+            src: "foto1.jpg",
             caption: "ternyata ini menjadi kenangan terakhir jalan berdua.",
             tag: "makan sushi yang banyak ya"
         },
         {
-            src: "assets/foto2.jpg",
+            src: "foto2.jpg",
             caption: "ini menjadi indah karna kita menuju tempat sushi.",
             tag: "outfit selaras "
         }
